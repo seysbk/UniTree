@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { allowedChildren, buildCourseMetadata, extractCourseForm, filterUniversities, findTreePath } from './appLogic'
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api'
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
 
 async function getJson(path) {
   const response = await fetch(`${apiBaseUrl}${path}`)

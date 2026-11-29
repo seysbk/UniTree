@@ -47,7 +47,6 @@ TEMPLATES = [{
 WSGI_APPLICATION = 'config.wsgi.application'
 
 database_url = os.getenv('DATABASE_URL')
-db_engine = os.getenv('DB_ENGINE', 'django.db.backends.sqlite3')
 if database_url:
     from urllib.parse import unquote, urlparse
 
@@ -61,19 +60,8 @@ if database_url:
         'PORT': parsed_database_url.port or '5432',
         'OPTIONS': {'sslmode': os.getenv('DB_SSLMODE', 'require')},
     }}
-elif db_engine.endswith('sqlite3'):
-    DATABASES = {'default': {'ENGINE': db_engine, 'NAME': BASE_DIR / 'db.sqlite3'}}
 else:
-    DATABASES = {
-        'default': {
-            'ENGINE': db_engine,
-            'NAME': os.getenv('DB_NAME', 'unitree'),
-            'USER': os.getenv('DB_USER', 'postgres'),
-            'PASSWORD': os.getenv('DB_PASSWORD', 'postgres'),
-            'HOST': os.getenv('DB_HOST', '127.0.0.1'),
-            'PORT': os.getenv('DB_PORT', '5432'),
-        }
-    }
+    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
 
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Africa/Accra'

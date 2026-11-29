@@ -154,15 +154,10 @@ DJANGO_DEBUG=True
 DJANGO_SECRET_KEY=change-me-for-local-development
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 FRONTEND_URL=http://localhost:5173
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=unitree
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=127.0.0.1
-DB_PORT=5432
+DATABASE_URL=postgresql://user:password@ep-example.region.aws.neon.tech/neondb?sslmode=require
 ```
 
-The code defaults to SQLite when `DB_ENGINE` is not set, allowing the Phase 1 health check to run without a local PostgreSQL server. PostgreSQL is the required database target for academic data and should be selected explicitly for database-backed development and deployment.
+The code defaults to SQLite when `DATABASE_URL` is not set, allowing local development and tests to run without a PostgreSQL server. For Neon PostgreSQL, set `DATABASE_URL` to your Neon connection string.
 
 ## Frontend/backend communication
 
