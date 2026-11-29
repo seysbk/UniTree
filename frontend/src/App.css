@@ -1,0 +1,7 @@
+.tree-row { transition: background-color 150ms ease; }
+.tree-dot { width: 0.55rem; height: 0.55rem; border-radius: 9999px; flex-shrink: 0; background: #94a3b8; }
+.tree-dot-university { background: #312e81; }
+.tree-dot-college, .tree-dot-faculty, .tree-dot-school { background: #6366f1; }
+.tree-dot-department, .tree-dot-programme { background: #0f766e; }
+.tree-dot-level, .tree-dot-semester { background: #d97706; }
+.tree-dot-course { background: #64748b; }
