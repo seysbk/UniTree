@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { allowedChildren, buildCourseMetadata, extractCourseForm, filterUniversities, findTreePath } from '../src/appLogic.js'
+import { allowedChildren, buildCourseMetadata, collectBranchIds, extractCourseForm, filterUniversities, findTreePath } from '../src/appLogic.js'
 
 const tree = {
   id: 'university', name: 'Test University', node_type: 'university', children: [
@@ -51,4 +51,9 @@ test('builds and extracts structured course metadata', () => {
     category: 'Core',
     description: '',
   })
+})
+
+test('collects all expandable branch node ids', () => {
+  assert.deepEqual(collectBranchIds(tree), ['university', 'department'])
+  assert.deepEqual(collectBranchIds(null), [])
 })

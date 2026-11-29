@@ -196,6 +196,126 @@ DEMO_UNIVERSITIES = [
             },
         ],
     },
+    {
+        "name": "University of Cape Coast",
+        "node_type": "university",
+        "children": [
+            {
+                "name": "College of Agriculture and Natural Sciences",
+                "node_type": "college",
+                "children": [
+                    {
+                        "name": "School of Physical Sciences",
+                        "node_type": "school",
+                        "children": [
+                            {
+                                "name": "Department of Computer Science and Information Technology",
+                                "node_type": "department",
+                                "children": [
+                                    {
+                                        "name": "BSc Information Technology",
+                                        "node_type": "programme",
+                                        "children": [
+                                            {
+                                                "name": "Level 100",
+                                                "node_type": "level",
+                                                "children": [
+                                                    {
+                                                        "name": "Semester 1",
+                                                        "node_type": "semester",
+                                                        "children": [
+                                                            {
+                                                                "name": "Introduction to Information Technology",
+                                                                "node_type": "course",
+                                                                "metadata": {
+                                                                    "code": "INF 101",
+                                                                    "credits": 3,
+                                                                    "category": "Core",
+                                                                    "description": "Computer hardware, software systems, and digital literacy.",
+                                                                },
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                            {
+                                                "name": "Level 200",
+                                                "node_type": "level",
+                                                "children": [
+                                                    {
+                                                        "name": "Semester 1",
+                                                        "node_type": "semester",
+                                                        "children": [
+                                                            {
+                                                                "name": "Data Structures and Algorithms",
+                                                                "node_type": "course",
+                                                                "metadata": {
+                                                                    "code": "CSC 201",
+                                                                    "credits": 3,
+                                                                    "category": "Core",
+                                                                    "description": "Trees, stacks, queues, hashing, and algorithm efficiency.",
+                                                                },
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                "name": "College of Humanities and Legal Studies",
+                "node_type": "college",
+                "children": [
+                    {
+                        "name": "Faculty of Social Sciences",
+                        "node_type": "faculty",
+                        "children": [
+                            {
+                                "name": "Department of Economics",
+                                "node_type": "department",
+                                "children": [
+                                    {
+                                        "name": "BA Economics",
+                                        "node_type": "programme",
+                                        "children": [
+                                            {
+                                                "name": "Level 100",
+                                                "node_type": "level",
+                                                "children": [
+                                                    {
+                                                        "name": "Semester 1",
+                                                        "node_type": "semester",
+                                                        "children": [
+                                                            {
+                                                                "name": "Principles of Microeconomics",
+                                                                "node_type": "course",
+                                                                "metadata": {
+                                                                    "code": "ECO 101",
+                                                                    "credits": 3,
+                                                                    "category": "Core",
+                                                                    "description": "Demand, supply, consumer choice, and market equilibrium.",
+                                                                },
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
 ]
 
 

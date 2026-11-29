@@ -43,3 +43,12 @@ export function extractCourseForm(metadata = {}) {
     description: metadata.description || '',
   }
 }
+
+export function collectBranchIds(node) {
+  if (!node || !node.children?.length) return []
+  const ids = [node.id]
+  for (const child of node.children) {
+    ids.push(...collectBranchIds(child))
+  }
+  return ids
+}

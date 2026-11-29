@@ -1,4 +1,14 @@
-.tree-row { transition: background-color 150ms ease; }
+.tree-row {
+  transition: background-color 150ms ease;
+  padding-left: min(calc(var(--tree-depth, 0) * 0.65rem), 3.75rem);
+}
+
+@media (min-width: 640px) {
+  .tree-row {
+    padding-left: calc(var(--tree-depth, 0) * 1.25rem);
+  }
+}
+
 .tree-dot { width: 0.55rem; height: 0.55rem; border-radius: 9999px; flex-shrink: 0; background: #94a3b8; }
 .tree-dot-university { background: #312e81; }
 .tree-dot-college, .tree-dot-faculty, .tree-dot-school { background: #6366f1; }
