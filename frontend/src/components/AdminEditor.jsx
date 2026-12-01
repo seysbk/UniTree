@@ -66,7 +66,7 @@ export function AdminEditor({ token, selected, onChanged }) {
   }
 
   return (
-    <aside className="self-start border border-slate-200 bg-white p-6 shadow-sm">
+    <aside className="min-w-0 w-full self-start border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex border-b border-slate-100">
         <button
           type="button"
@@ -84,23 +84,23 @@ export function AdminEditor({ token, selected, onChanged }) {
           Edit node
         </button>
       </div>
-      <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
+      <p className="mt-5 break-words text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
         {mode === 'add' ? 'Create academic node' : 'Edit selected node'}
       </p>
       {mode === 'add' && (
-        <p className="mt-2 text-sm text-slate-500">
-          Parent: <span className="font-semibold text-slate-700">{parent?.name || 'New university'}</span>
+        <p className="mt-2 min-w-0 break-words text-sm text-slate-500">
+          Parent: <span className="break-words font-semibold text-slate-700">{parent?.name || 'New university'}</span>
         </p>
       )}
-      {error && <div className="mt-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
+      {error && <div className="mt-4 min-w-0 break-words rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       {(mode === 'add' && !typeOptions.length) || (mode === 'edit' && !selected) ? (
-        <p className="mt-6 text-sm leading-6 text-slate-500">
+        <p className="mt-6 break-words text-sm leading-6 text-slate-500">
           {mode === 'add'
             ? 'Courses cannot contain children. Select another node to add a new branch.'
             : 'Select a node in the hierarchy to edit it.'}
         </p>
       ) : (
-        <form onSubmit={submit} className="mt-5 space-y-4">
+        <form onSubmit={submit} className="mt-5 min-w-0 space-y-4">
           <label className="block text-sm font-medium text-slate-700">
             Name
             <input
@@ -126,7 +126,7 @@ export function AdminEditor({ token, selected, onChanged }) {
           {form.node_type === 'course' && (
             <div className="space-y-3 rounded border border-slate-200 bg-slate-50/70 p-3.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Course details</p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-slate-700">
                   Course code
                   <input
@@ -167,7 +167,7 @@ export function AdminEditor({ token, selected, onChanged }) {
                   onChange={(event) => setForm({ ...form, description: event.target.value })}
                   rows="2"
                   placeholder="Brief course summary"
-                  className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
+                  className="mt-1 block w-full max-w-full resize-y rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
                 />
               </label>
             </div>

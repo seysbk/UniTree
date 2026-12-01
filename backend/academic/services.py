@@ -4,8 +4,9 @@ from uuid import UUID
 
 from django.db import transaction
 
+from .exceptions import TreeError
 from .models import AcademicNode
-from .tree import NaryTree, TreeError
+from .tree import NaryTree
 
 
 class TreePersistenceError(Exception):

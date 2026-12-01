@@ -8,6 +8,7 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .exceptions import TreeError
 from .models import AcademicNode
 from .serializers import AcademicNodeSerializer, NodeUpdateSerializer, NodeWriteSerializer
 from .services import (
@@ -18,7 +19,6 @@ from .services import (
     root_for_node,
     update_academic_node,
 )
-from .tree import TreeError
 
 
 def tree_node_data(node):

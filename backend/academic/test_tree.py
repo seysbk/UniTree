@@ -1,11 +1,11 @@
 from django.test import SimpleTestCase
 
-from .tree import (
+from .exceptions import (
     DuplicateNodeError,
     InvalidRelationshipError,
-    NaryTree,
     TreeError,
 )
+from .tree import NaryTree
 
 
 class NaryTreeTests(SimpleTestCase):
@@ -32,12 +32,37 @@ class NaryTreeTests(SimpleTestCase):
         with self.assertRaises(InvalidRelationshipError):
             NaryTree().create_root("Computer Science", "department")
 
+    def test_custom_relationship_rules_are_used(self):
+        tree = NaryTree(parent_child_rules={})
+        root = tree.create_root("University")
+        with self.assertRaises(InvalidRelationshipError):
+            tree.insert_node(root.id, "Department", "department")
+
     def test_insertion_sets_parent_and_rejects_invalid_relationship(self):
         level = self.tree.insert_node(self.programme.id, "Level 100", "level")
         self.assertIs(level.parent, self.programme)
         self.assertIn(level, self.programme.children)
         with self.assertRaises(InvalidRelationshipError):
             self.tree.insert_node(self.root.id, "A Course", "course")
+
+    def test_node_ids_and_metadata_are_preserved(self):
+        course = self.tree.insert_node(
+            self.programme.id,
+            "Level 100",
+            "level",
+            metadata={"year": 1},
+            node_id="level-100",
+        )
+        self.assertEqual(course.id, "level-100")
+        self.assertEqual(course.metadata, {"year": 1})
+        self.assertIs(self.tree.search_node("level-100"), course)
+        with self.assertRaises(TreeError):
+            self.tree.insert_node(
+                self.programme.id,
+                "Another Level",
+                "level",
+                node_id="level-100",
+            )
 
     def test_duplicate_siblings_are_rejected_case_insensitively(self):
         with self.assertRaises(DuplicateNodeError):
@@ -88,6 +113,9 @@ class NaryTreeTests(SimpleTestCase):
         self.assertEqual(deleted, [level, semester, course])
         self.assertIsNone(self.tree.search_node(course.id))
         self.assertNotIn(level, self.programme.children)
+        self.assertIsNone(level.parent)
+        self.assertIs(semester.parent, level)
+        self.assertIn(semester, level.children)
         with self.assertRaises(TreeError):
             self.tree.delete_node(self.root.id)
 

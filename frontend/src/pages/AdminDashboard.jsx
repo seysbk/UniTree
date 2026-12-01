@@ -106,14 +106,14 @@ export function AdminDashboard({ token }) {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
-      <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-7 sm:flex-row sm:items-end">
-        <div>
+    <div className="mx-auto min-w-0 max-w-7xl px-5 py-10 lg:px-8">
+      <div className="flex min-w-0 flex-col justify-between gap-5 border-b border-slate-200 pb-7 sm:flex-row sm:items-end">
+        <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">Administration</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Manage academic structure</h1>
-          <p className="mt-2 text-sm text-slate-500">Changes are validated by the N-ary Tree before they are saved.</p>
+          <h1 className="mt-2 break-words text-3xl font-semibold tracking-tight text-slate-950">Manage academic structure</h1>
+          <p className="mt-2 break-words text-sm text-slate-500">Changes are validated by the N-ary Tree before they are saved.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={refresh}
@@ -131,18 +131,18 @@ export function AdminDashboard({ token }) {
         </div>
       </div>
 
-      {error && <div className="mt-5 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+      {error && <div className="mt-5 min-w-0 break-words rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
       {notice && (
-        <div className="mt-5 rounded border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>
+        <div className="mt-5 min-w-0 break-words rounded border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>
       )}
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label className="text-sm font-semibold text-slate-700">
+      <div className="mt-8 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+        <label className="block min-w-0 text-sm font-semibold text-slate-700">
           University
           <select
             value={universityId}
             onChange={(event) => setUniversityId(event.target.value)}
-            className="ml-3 rounded border border-slate-300 bg-white px-3 py-2 text-sm font-normal outline-none focus:border-indigo-700"
+            className="mt-1.5 block w-full min-w-0 max-w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm font-normal outline-none focus:border-indigo-700 sm:ml-3 sm:mt-0 sm:inline-block sm:w-auto"
           >
             {universities.map((university) => (
               <option key={university.id} value={university.id}>{university.name}</option>
@@ -150,7 +150,7 @@ export function AdminDashboard({ token }) {
           </select>
         </label>
         {universities.length === 0 && !loading && (
-          <span className="text-sm text-slate-500">No universities yet. Use the form below to create the first one.</span>
+          <span className="min-w-0 break-words text-sm text-slate-500">No universities yet. Use the form below to create the first one.</span>
         )}
       </div>
 
@@ -161,8 +161,8 @@ export function AdminDashboard({ token }) {
       )}
 
       {tree && !loading && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <section className="border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
+        <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <section className="min-w-0 border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-semibold text-slate-950">Hierarchy</h2>
@@ -186,7 +186,7 @@ export function AdminDashboard({ token }) {
                 </button>
               </div>
             </div>
-            <div role="tree">
+            <div role="tree" className="min-w-0">
               <TreeNodeView
                 node={tree}
                 selectedId={selected?.id}

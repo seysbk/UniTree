@@ -215,7 +215,8 @@ Phase 8 preparation is complete. The current implementation includes:
 - Frontend-to-backend development proxy
 - Backend health-check endpoint
 - Independent `TreeNode` and `NaryTree` implementation in `backend/academic/tree.py`
-- Configurable parent-child validation for academic node types
+- Configurable academic parent-child rules in `backend/academic/academic_rules.py`
+- Tree operation exceptions in `backend/academic/exceptions.py`
 - Node insertion, searching, updating, subtree deletion and path retrieval
 - Preorder, postorder and level-order traversal
 - Node counting and subtree retrieval

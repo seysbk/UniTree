@@ -1,9 +1,4 @@
-"""Independent N-ary tree implementation used by UniTree.
-
-This module deliberately has no Django or database dependencies.  The API layer
-can load database rows into this tree, perform and validate an operation, and
-then persist the result separately.
-"""
+"""Independent N-ary tree implementation used by UniTree."""
 
 from __future__ import annotations
 
@@ -12,30 +7,8 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 from uuid import uuid4
 
-
-DEFAULT_PARENT_CHILD_RULES = {
-    "university": {"college", "faculty", "school", "department"},
-    "college": {"faculty", "school", "department"},
-    "faculty": {"college", "school", "department"},
-    "school": {"department"},
-    "department": {"programme"},
-    "programme": {"level"},
-    "level": {"semester"},
-    "semester": {"course"},
-    "course": set(),
-}
-
-
-class TreeError(Exception):
-    """Base exception for invalid tree operations."""
-
-
-class DuplicateNodeError(TreeError):
-    """Raised when a sibling with the same name already exists."""
-
-
-class InvalidRelationshipError(TreeError):
-    """Raised when a parent-child relationship is not allowed."""
+from .academic_rules import DEFAULT_PARENT_CHILD_RULES
+from .exceptions import DuplicateNodeError, InvalidRelationshipError, TreeError
 
 
 @dataclass
@@ -62,7 +35,11 @@ class NaryTree:
     """An independently testable, manually managed N-ary tree."""
 
     def __init__(self, parent_child_rules: dict[str, Iterable[str]] | None = None):
-        rules = parent_child_rules or DEFAULT_PARENT_CHILD_RULES
+        rules = (
+            DEFAULT_PARENT_CHILD_RULES
+            if parent_child_rules is None
+            else parent_child_rules
+        )
         self.parent_child_rules = {
             parent.strip().lower(): {child.strip().lower() for child in children}
             for parent, children in rules.items()
@@ -107,7 +84,10 @@ class NaryTree:
             raise InvalidRelationshipError(
                 f"A {parent.node_type} cannot contain a {child_type}."
             )
-        if any(child.name.casefold() == name.strip().casefold() for child in parent.children):
+        if any(
+            child.name.casefold() == name.strip().casefold()
+            for child in parent.children
+        ):
             raise DuplicateNodeError(
                 f"A sibling named '{name.strip()}' already exists under '{parent.name}'."
             )
@@ -156,7 +136,8 @@ class NaryTree:
         if node.parent is not None:
             self._validate_relationship(node.parent, new_type)
             if any(
-                sibling is not node and sibling.name.casefold() == new_name.casefold()
+                sibling is not node
+                and sibling.name.casefold() == new_name.casefold()
                 for sibling in node.parent.children
             ):
                 raise DuplicateNodeError(f"A sibling named '{new_name}' already exists.")
@@ -174,10 +155,10 @@ class NaryTree:
         if node.parent is None:
             raise TreeError("The university root cannot be deleted.")
         node.parent.children.remove(node)
+        node.parent = None
         deleted = list(self.preorder(node))
         for descendant in deleted:
             self._nodes.pop(descendant.id, None)
-            descendant.parent = None
         return deleted
 
     def preorder(self, start: TreeNode | None = None) -> list[TreeNode]:
@@ -185,6 +166,7 @@ class NaryTree:
         if start is None:
             return []
         result: list[TreeNode] = []
+
         def visit(node: TreeNode) -> None:
             result.append(node)
             for child in node.children:
@@ -197,6 +179,7 @@ class NaryTree:
         if start is None:
             return []
         result: list[TreeNode] = []
+
         def visit(node: TreeNode) -> None:
             for child in node.children:
                 visit(child)
@@ -244,7 +227,8 @@ class NaryTree:
         self._validate_relationship_type(parent.node_type, child_type)
 
     def _validate_relationship_type(self, parent_type: str, child_type: str) -> None:
-        if child_type.strip().lower() not in self.parent_child_rules.get(parent_type, set()):
+        allowed_children = self.parent_child_rules.get(parent_type, set())
+        if child_type.strip().lower() not in allowed_children:
             raise InvalidRelationshipError(
                 f"A {parent_type} cannot contain a {child_type}."
             )

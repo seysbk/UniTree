@@ -1,5 +1,6 @@
 from django.test import TestCase
 
+from .exceptions import InvalidRelationshipError
 from .models import AcademicNode
 from .services import (
     TreePersistenceError,
@@ -8,7 +9,6 @@ from .services import (
     reconstruct_tree,
     update_academic_node,
 )
-from .tree import InvalidRelationshipError
 
 
 class AcademicPersistenceTests(TestCase):
