@@ -13,7 +13,7 @@ export function TreeNodeView({ node, selectedId, expandedIds, onToggleExpand, on
   return (
     <div role="treeitem" aria-expanded={hasChildren ? expanded : undefined} aria-selected={isSelected}>
       <div
-        className={`tree-row flex items-start gap-2 rounded-md py-2 pr-2 sm:items-center ${isSelected ? 'bg-indigo-50' : 'hover:bg-slate-50'}`}
+        className={`tree-row flex items-start gap-2 rounded-md py-2 pr-2 sm:items-center ${isSelected ? 'bg-indigo-50 text-indigo-950' : 'hover:bg-indigo-50/40'}`}
         style={{ '--tree-depth': depth }}
       >
         <button
@@ -24,7 +24,7 @@ export function TreeNodeView({ node, selectedId, expandedIds, onToggleExpand, on
         >
           {expanded ? '⌄' : '›'}
         </button>
-        <button type="button" onClick={handleSelect} className="flex min-w-0 flex-1 items-start gap-2.5 text-left sm:items-center sm:gap-3">
+        <button type="button" onClick={handleSelect}         className="flex min-w-0 flex-1 items-start gap-2.5 text-left transition-colors sm:items-center sm:gap-3">
           <span className={`tree-dot tree-dot-${node.node_type} mt-1.5 sm:mt-0`} />
           <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
             <span className="break-words text-sm font-medium leading-snug text-slate-800 sm:truncate">{node.name}</span>

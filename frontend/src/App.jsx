@@ -21,11 +21,11 @@ function Layout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="site-shell min-h-screen bg-[#f7f7f4] text-slate-900">
+      <header className="border-b border-slate-200/80 bg-white">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-950 text-sm font-bold text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-950 text-sm font-bold text-white shadow-sm">
               U
             </span>
             <span>
@@ -36,9 +36,16 @@ function Layout() {
             </span>
           </Link>
           <div className="flex items-center gap-4 text-xs text-slate-500">
-            <Link to="/admin/login" className="font-semibold text-indigo-700 hover:text-indigo-950">Admin</Link>
-            <span className={`h-2 w-2 rounded-full ${health === 'Backend connected' ? 'bg-emerald-500' : 'bg-amber-400'}`} />
-            <span>{health}</span>
+            <Link
+              to="/admin/login"
+              className="rounded-md px-3 py-2 font-semibold text-indigo-800 transition-colors hover:bg-indigo-50 hover:text-indigo-950"
+            >
+              Admin
+            </Link>
+            <span className="hidden items-center gap-2 sm:flex">
+              <span className={`h-2 w-2 rounded-full ${health === 'Backend connected' ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+              <span>{health}</span>
+            </span>
           </div>
         </nav>
       </header>
@@ -51,8 +58,8 @@ function Layout() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <footer className="mx-auto max-w-7xl border-t border-slate-200 px-5 py-6 text-xs text-slate-400 lg:px-8">
-        UniTree · Explore academic structures with clarity
+      <footer className="mx-auto mt-8 max-w-7xl border-t border-slate-200/80 px-5 py-6 text-xs text-slate-400 lg:px-8">
+        UniTree <span className="px-1 text-slate-300">·</span> Explore academic structures with clarity
       </footer>
     </div>
   )

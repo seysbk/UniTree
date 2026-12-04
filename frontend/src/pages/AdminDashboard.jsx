@@ -107,33 +107,33 @@ export function AdminDashboard({ token }) {
 
   return (
     <div className="mx-auto min-w-0 max-w-7xl px-5 py-10 lg:px-8">
-      <div className="flex min-w-0 flex-col justify-between gap-5 border-b border-slate-200 pb-7 sm:flex-row sm:items-end">
+      <div className="flex min-w-0 flex-col justify-between gap-5 border-b border-slate-200/80 pb-7 sm:flex-row sm:items-end">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">Administration</p>
-          <h1 className="mt-2 break-words text-3xl font-semibold tracking-tight text-slate-950">Manage academic structure</h1>
-          <p className="mt-2 break-words text-sm text-slate-500">Changes are validated by the N-ary Tree before they are saved.</p>
+          <p className="page-kicker">Administration</p>
+          <h1 className="page-title mt-3 break-words">Manage academic structure</h1>
+          <p className="page-description mt-2 break-words">Changes are validated by the N-ary Tree before they are saved.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={refresh}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-indigo-300"
+            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50/50"
           >
             Refresh
           </button>
           <button
             type="button"
             onClick={logout}
-            className="rounded bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+            className="rounded-md bg-indigo-950 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
           >
             Sign out
           </button>
         </div>
       </div>
 
-      {error && <div className="mt-5 min-w-0 break-words rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+      {error &&       <div className="mt-5 min-w-0 break-words rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
       {notice && (
-        <div className="mt-5 min-w-0 break-words rounded border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>
+        <div className="mt-5 min-w-0 break-words rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>
       )}
 
       <div className="mt-8 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
@@ -162,7 +162,7 @@ export function AdminDashboard({ token }) {
 
       {tree && !loading && (
         <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <section className="min-w-0 border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
+          <section className="min-w-0 rounded-lg border border-slate-200/80 bg-white p-4 shadow-sm sm:p-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-semibold text-slate-950">Hierarchy</h2>

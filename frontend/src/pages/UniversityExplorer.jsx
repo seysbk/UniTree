@@ -148,10 +148,10 @@ export function UniversityExplorer() {
       <Link to="/" className="text-sm font-semibold text-indigo-700 hover:text-indigo-950">
         ← All universities
       </Link>
-      <div className="mt-8 border-b border-slate-200 pb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">University explorer</p>
-        <h1 className="mt-2 break-words text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{tree.name}</h1>
-        <p className="mt-3 max-w-2xl text-slate-500">
+      <div className="mt-7 border-b border-slate-200/80 pb-8">
+        <p className="page-kicker">University explorer</p>
+        <h1 className="page-title mt-3 break-words">{tree.name}</h1>
+        <p className="page-description mt-3 max-w-2xl">
           Navigate the academic hierarchy, inspect root-to-node paths, or compare tree traversals.
         </p>
       </div>
@@ -159,7 +159,7 @@ export function UniversityExplorer() {
       {stats && <StatsBar stats={stats} />}
 
       {selected && (
-        <div className="mt-6 flex items-center justify-between gap-3 rounded border border-indigo-200 bg-indigo-50/70 px-4 py-3 lg:hidden">
+        <div className="mt-6 flex items-center justify-between gap-3 rounded-lg border border-indigo-200/80 bg-indigo-50/70 px-4 py-3 lg:hidden">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Selected</p>
             <p className="truncate text-sm font-semibold text-slate-900">{selected.name}</p>
@@ -175,7 +175,7 @@ export function UniversityExplorer() {
       )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="min-h-[28rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
+        <section className="min-h-[28rem] rounded-lg border border-slate-200/80 bg-white p-4 shadow-sm sm:p-7">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex gap-2">
               <button

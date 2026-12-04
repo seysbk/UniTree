@@ -66,7 +66,7 @@ export function AdminEditor({ token, selected, onChanged }) {
   }
 
   return (
-    <aside className="min-w-0 w-full self-start border border-slate-200 bg-white p-6 shadow-sm">
+    <aside className="min-w-0 w-full self-start rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm">
       <div className="flex border-b border-slate-100">
         <button
           type="button"
@@ -107,7 +107,7 @@ export function AdminEditor({ token, selected, onChanged }) {
               required
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
-              className="mt-1.5 w-full rounded border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
+              className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
             />
           </label>
           <label className="block text-sm font-medium text-slate-700">
@@ -116,7 +116,7 @@ export function AdminEditor({ token, selected, onChanged }) {
               required
               value={form.node_type}
               onChange={(event) => setForm({ ...form, node_type: event.target.value })}
-              className="mt-1.5 w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700"
+              className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
             >
               {typeOptions.map((type) => (
                 <option key={type} value={type}>{labelForType(type)}</option>
@@ -124,7 +124,7 @@ export function AdminEditor({ token, selected, onChanged }) {
             </select>
           </label>
           {form.node_type === 'course' && (
-            <div className="space-y-3 rounded border border-slate-200 bg-slate-50/70 p-3.5">
+            <div className="space-y-3 rounded-md border border-slate-200 bg-slate-50/70 p-3.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Course details</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-slate-700">
@@ -133,7 +133,7 @@ export function AdminEditor({ token, selected, onChanged }) {
                     value={form.code}
                     onChange={(event) => setForm({ ...form, code: event.target.value })}
                     placeholder="CSC 201"
-                    className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
                   />
                 </label>
                 <label className="block text-xs font-medium text-slate-700">
@@ -145,7 +145,7 @@ export function AdminEditor({ token, selected, onChanged }) {
                     value={form.credits}
                     onChange={(event) => setForm({ ...form, credits: event.target.value })}
                     placeholder="3"
-                    className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
                   />
                 </label>
               </div>
@@ -154,7 +154,7 @@ export function AdminEditor({ token, selected, onChanged }) {
                 <select
                   value={form.category}
                   onChange={(event) => setForm({ ...form, category: event.target.value })}
-                  className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
                 >
                   <option value="Core">Core</option>
                   <option value="Elective">Elective</option>
@@ -167,14 +167,14 @@ export function AdminEditor({ token, selected, onChanged }) {
                   onChange={(event) => setForm({ ...form, description: event.target.value })}
                   rows="2"
                   placeholder="Brief course summary"
-                  className="mt-1 block w-full max-w-full resize-y rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-indigo-700"
+                  className="mt-1 block w-full max-w-full resize-y rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none transition focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
                 />
               </label>
             </div>
           )}
           <button
             disabled={saving}
-            className="w-full rounded bg-indigo-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+            className="w-full rounded-md bg-indigo-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
           >
             {saving ? 'Saving…' : mode === 'add' ? 'Add node' : 'Save changes'}
           </button>

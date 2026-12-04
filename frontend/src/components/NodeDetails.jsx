@@ -5,7 +5,7 @@ function NodeDetailsContent({ node, path, onSelectNode }) {
     <>
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">Selected node</p>
       <h2 className="mt-3 break-words text-xl font-semibold text-slate-950">{node.name}</h2>
-      <span className="mt-3 inline-block rounded bg-slate-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+      <span className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
         {labelForType(node.node_type)}
       </span>
       <div className="mt-7 border-t border-slate-100 pt-5">
@@ -60,7 +60,7 @@ export function NodeDetails({ node, path, onSelectNode, mobileOpen = false, onCl
 
   return (
     <>
-      <aside className="hidden self-start border border-slate-200 bg-white p-6 shadow-sm lg:block">
+      <aside className="hidden self-start rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm lg:block">
         <NodeDetailsContent node={node} path={path} onSelectNode={onSelectNode} />
       </aside>
 
